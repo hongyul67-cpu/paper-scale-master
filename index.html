@@ -8,10 +8,10 @@
 <title>도면 양식·척도 마스터 — 용지·윤곽·표제란·척도</title>
 <style>
   :root{
-    --bg:#0b2540; --panel:#123459; --panel-light:#1c4474;
-    --text:#eaf4ff; --text-dim:#9fc1e0; --accent:#ffb454;
-    --correct:#5fd86f; --wrong:#ff6b6b; --grid:rgba(234,244,255,0.06);
-    --paper:#f4efe0; --ink:#1c3247; --link:#5bc8de;
+    --bg:#f6f7fb; --panel:#ffffff; --panel-light:#f3f5fa;
+    --text:#2b2f3a; --text-dim:#5f667a; --accent:#4a7dff;
+    --correct:#2c9a3f; --wrong:#e0405a; --grid:transparent;
+    --paper:#fffdf8; --ink:#1c3247; --link:#0e7490;
   }
   *{box-sizing:border-box}
   body{margin:0;color:var(--text);min-height:100vh;padding:18px 14px 70px;
@@ -22,16 +22,16 @@
   .eyebrow{font-size:.74rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:700;margin-bottom:6px}
   h1{font-size:1.5rem;margin:0 0 4px}
   .subtitle{color:var(--text-dim);font-size:.94rem;margin-bottom:16px;line-height:1.55}
-  .panel{background:var(--panel);border:1px solid rgba(234,244,255,.12);border-radius:14px;padding:20px;margin-bottom:16px}
+  .panel{background:var(--panel);border:1px solid rgba(43,47,58,.12);border-radius:14px;padding:20px;margin-bottom:16px}
   .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-  .tab{flex:1 1 128px;background:transparent;border:1px solid rgba(234,244,255,.22);color:var(--text-dim);
+  .tab{flex:1 1 128px;background:transparent;border:1px solid rgba(43,47,58,.22);color:var(--text-dim);
        padding:11px 8px;border-radius:9px;cursor:pointer;font-size:.85rem;font-weight:700;font-family:inherit}
   .tab:hover{border-color:var(--accent);color:var(--text)}
-  .tab[aria-pressed="true"]{background:var(--accent);color:#1a1306;border-color:var(--accent)}
+  .tab[aria-pressed="true"]{background:var(--accent);color:#ffffff;border-color:var(--accent)}
   .tab .done{color:var(--correct);font-size:.8rem}
-  .tab[aria-pressed="true"] .done{color:#1a6b28}
+  .tab[aria-pressed="true"] .done{color:#d1fae5}
 
-  .guide{background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.35);border-radius:10px;
+  .guide{background:rgba(74,125,255,.1);border:1px solid rgba(74,125,255,.35);border-radius:10px;
          padding:11px 14px;font-size:.87rem;color:var(--text-dim);line-height:1.6;margin-bottom:14px}
   .guide b{color:var(--accent)}
 
@@ -39,24 +39,24 @@
   .paperwrap .cap{position:absolute;top:9px;left:13px;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;color:#5b7286}
   canvas{display:block;width:100%}
 
-  .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#0f2032;
-       border:1px solid rgba(234,244,255,.14);border-radius:10px;padding:9px 11px;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f3f5fa;
+       border:1px solid rgba(43,47,58,.14);border-radius:10px;padding:9px 11px;margin-bottom:12px}
   .row .lab{font-size:.72rem;color:var(--text-dim);letter-spacing:.08em;flex:none}
   .seg{display:flex;gap:5px;flex-wrap:wrap}
-  .segBtn{background:transparent;border:1px solid rgba(234,244,255,.24);color:var(--text);padding:9px 12px;
+  .segBtn{background:transparent;border:1px solid rgba(43,47,58,.24);color:var(--text);padding:9px 12px;
           border-radius:7px;cursor:pointer;font-weight:700;font-size:.8rem;font-family:inherit}
   .segBtn:hover{border-color:var(--link)}
-  .segBtn[aria-pressed="true"]{background:var(--link);color:#04121c;border-color:var(--link)}
+  .segBtn[aria-pressed="true"]{background:var(--link);color:#ffffff;border-color:var(--link)}
 
-  .btn{border:none;border-radius:10px;background:var(--accent);color:#1a1306;font-weight:800;
+  .btn{border:none;border-radius:10px;background:var(--accent);color:#ffffff;font-weight:800;
        font-size:.95rem;padding:13px 20px;cursor:pointer;min-height:50px;font-family:inherit}
-  .btn.ghost{background:transparent;border:1px solid rgba(234,244,255,.3);color:var(--text)}
+  .btn.ghost{background:transparent;border:1px solid rgba(43,47,58,.3);color:var(--text)}
   .btn:disabled{opacity:.4;cursor:not-allowed}
   .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 
   .learnnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
   .dots{display:flex;gap:6px}
-  .dot{width:10px;height:10px;border-radius:50%;background:rgba(234,244,255,.22)}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(43,47,58,.22)}
   .dot.on{background:var(--accent)}
   .dot.seen{background:var(--link)}
   h2.step{font-size:1.12rem;margin:0 0 8px;color:var(--accent)}
@@ -65,14 +65,14 @@
   .body .hl{color:var(--accent);font-weight:800}
 
   table.t{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
-  table.t th,table.t td{border:1px solid rgba(234,244,255,.16);padding:7px 8px;text-align:center}
+  table.t th,table.t td{border:1px solid rgba(43,47,58,.16);padding:7px 8px;text-align:center}
   table.t th{background:var(--panel-light);color:var(--text);font-weight:700}
   table.t td{color:var(--text-dim)}
   table.t td.k{color:var(--accent);font-weight:800;font-family:ui-monospace,monospace}
-  table.t tr.on td{background:rgba(255,180,84,.14);color:var(--text)}
+  table.t tr.on td{background:rgba(74,125,255,.14);color:var(--text)}
 
   .ksgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;margin-top:10px}
-  .kscard{background:#0f2032;border:1px solid rgba(234,244,255,.18);border-radius:9px;padding:10px 6px;
+  .kscard{background:#f3f5fa;border:1px solid rgba(43,47,58,.18);border-radius:9px;padding:10px 6px;
           cursor:pointer;text-align:center;font-family:inherit;color:var(--text);min-height:54px}
   .kscard .sym{font-family:ui-monospace,monospace;font-weight:800;color:var(--accent);font-size:.95rem}
   .kscard .nm{font-size:.76rem;color:var(--text-dim);margin-top:2px}
@@ -89,7 +89,7 @@
   .choice .tx{font-weight:800;color:#1c3247;font-size:.95rem;line-height:1.4}
   .choice .tx small{display:block;font-weight:600;color:#5b7286;font-size:.76rem;margin-top:3px}
   .choice:hover:not(:disabled){border-color:var(--link)}
-  .choice.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,180,84,.3)}
+  .choice.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,125,255,.3)}
   .choice.correct{border-color:var(--correct);background:#e3f5ec}
   .choice.wrong{border-color:var(--wrong);background:#fbecea}
   .choice:disabled{cursor:default}
@@ -99,15 +99,15 @@
   .pill{background:var(--panel-light);border-radius:20px;padding:4px 13px;font-size:.82rem;color:var(--accent);font-weight:800}
   .toast{font-size:.93rem;font-weight:700;min-height:22px;margin-top:10px;line-height:1.5}
   .toast.ok{color:var(--correct)} .toast.no{color:var(--wrong)} .toast.go{color:var(--accent)}
-  .explain{background:rgba(91,200,222,.09);border-left:3px solid var(--link);border-radius:0 8px 8px 0;
+  .explain{background:rgba(14,116,144,.09);border-left:3px solid var(--link);border-radius:0 8px 8px 0;
            padding:11px 13px;margin-top:11px;font-size:.87rem;color:var(--text-dim);line-height:1.65}
   .explain b{color:var(--link)}
-  .formula{font-family:ui-monospace,monospace;background:rgba(255,180,84,.12);color:var(--accent);
+  .formula{font-family:ui-monospace,monospace;background:rgba(74,125,255,.12);color:var(--accent);
            padding:2px 7px;border-radius:5px;font-size:.85rem;display:inline-block;margin-top:3px}
   .hidden{display:none !important}
   .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .links a{color:var(--link);text-decoration:none;font-size:.83rem;border:1px solid rgba(91,200,222,.4);padding:7px 12px;border-radius:8px}
-  .links a:hover{background:rgba(91,200,222,.12)}
+  .links a{color:var(--link);text-decoration:none;font-size:.83rem;border:1px solid rgba(14,116,144,.4);padding:7px 12px;border-radius:8px}
+  .links a:hover{background:rgba(14,116,144,.12)}
   footer{max-width:860px;margin:14px auto 0;color:var(--text-dim);font-size:.8rem;line-height:1.6;text-align:center}
   @media(max-width:560px){
     body{padding:14px 10px 60px} .panel{padding:15px}
@@ -119,6 +119,21 @@
   }
   /* 배우기 그림 (links/fig.js) */
   .learn-figs{margin:14px 0;}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -126,10 +141,10 @@
   /* 2026-09-08 — 이 도구는 「기초 제도 마스터 아카데미」로 합쳐졌습니다.
      예전에 나눠 준 주소로 들어온 학생이 헤매지 않도록 맨 위에 한 줄만 띄웁니다.
      ?rc= 같은 값은 그대로 들고 넘어갑니다. */
-  #movedbar{background:#ffb454;color:#1a1306;padding:11px 14px;border-radius:12px;
+  #movedbar{background:#4a7dff;color:#ffffff;padding:11px 14px;border-radius:12px;
     margin:0 auto 16px;max-width:760px;font-size:14px;line-height:1.6;font-weight:700;
     display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
-  #movedbar a{background:#1a1306;color:#ffb454;text-decoration:none;border-radius:8px;
+  #movedbar a{background:#ffffff;color:#4a7dff;text-decoration:none;border-radius:8px;
     padding:7px 13px;white-space:nowrap}
 </style>
 <div id="movedbar">
@@ -814,7 +829,7 @@ function qForm(){
   const opts=shuffle(FORMKEYS.slice()).slice(0,4);
   if(!opts.includes(k)) opts[0]=k; shuffle(opts);
   return {
-    prompt:"도면에서 <b style='color:#ff6b6b'>빨간색</b>으로 표시한 부분의 이름은?",
+    prompt:"도면에서 <b style='color:#e0405a'>빨간색</b>으로 표시한 부분의 이름은?",
     cap:"A3 도면 양식", draw:cv=>{ const {g,w,h}=ctxOf(cv); drawSheet(g,w,h,{on:new Set(FORMKEYS),highlight:k}); },
     opts:opts.map(x=>({t:FORMS[x].name})), answer:opts.indexOf(k),
     explain:"<b>"+FORMS[k].name+"</b> — "+FORMS[k].tip
