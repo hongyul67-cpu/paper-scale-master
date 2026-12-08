@@ -24,31 +24,31 @@ var FIG = {
 /* 표준의 층 — 국제 → 국가 → 단체 → 사내 */
 std: function () { return '' +
 '<svg viewBox="0 0 620 240" style="max-height:32vh">' +
-' <rect x="60"  y="20"  width="500" height="44" rx="8" fill="#123152" stroke="#4b9fe1" stroke-width="2"/>' +
-' <text x="310" y="48" text-anchor="middle" fill="#cfe6ff" font-size="20" font-weight="700">국제 표준 — ISO · IEC</text>' +
-' <rect x="105" y="76"  width="410" height="44" rx="8" fill="#123a2c" stroke="#48c79a" stroke-width="2"/>' +
-' <text x="310" y="104" text-anchor="middle" fill="#c7f2e2" font-size="20" font-weight="700">국가 표준 — KS · JIS · DIN · ANSI</text>' +
-' <rect x="150" y="132" width="320" height="44" rx="8" fill="#3a3116" stroke="#d8b141" stroke-width="2"/>' +
-' <text x="310" y="160" text-anchor="middle" fill="#f6e6b4" font-size="20" font-weight="700">단체 표준</text>' +
-' <rect x="195" y="188" width="230" height="42" rx="8" fill="#3a2029" stroke="#e0798f" stroke-width="2"/>' +
-' <text x="310" y="215" text-anchor="middle" fill="#ffd7e0" font-size="20" font-weight="700">사내 표준</text>' +
-' <text x="588" y="130" text-anchor="middle" fill="#8fa2bd" font-size="13">↓ 좁아진다</text>' +
+' <rect x="60"  y="20"  width="500" height="44" rx="8" fill="#e8f0ff" stroke="#2f6fd0" stroke-width="2"/>' +
+' <text x="310" y="48" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">국제 표준 — ISO · IEC</text>' +
+' <rect x="105" y="76"  width="410" height="44" rx="8" fill="#e6f6ee" stroke="#1e9e6f" stroke-width="2"/>' +
+' <text x="310" y="104" text-anchor="middle" fill="#1a6b4a" font-size="20" font-weight="700">국가 표준 — KS · JIS · DIN · ANSI</text>' +
+' <rect x="150" y="132" width="320" height="44" rx="8" fill="#fff7e0" stroke="#a87b10" stroke-width="2"/>' +
+' <text x="310" y="160" text-anchor="middle" fill="#8a5a00" font-size="20" font-weight="700">단체 표준</text>' +
+' <rect x="195" y="188" width="230" height="42" rx="8" fill="#fdecef" stroke="#c0304a" stroke-width="2"/>' +
+' <text x="310" y="215" text-anchor="middle" fill="#b3243b" font-size="20" font-weight="700">사내 표준</text>' +
+' <text x="588" y="130" text-anchor="middle" fill="#4b5263" font-size="13">↓ 좁아진다</text>' +
 '</svg>'; },
 
 /* KS 21개 부문 중 도면에서 자주 쓰는 것 */
 ksTable: function () { return '' +
 '<table style="width:100%;border-collapse:collapse;font-size:clamp(13px,1.25vw,24px)">' +
 ' <tr>' + [['A','기본'],['B','기계'],['C','전기·전자'],['D','금속']].map(function (r) {
-   return '<td style="border:1px solid #38465c;padding:8px 6px;text-align:center;background:#16202e">' +
-          '<div style="color:#ffd166;font-weight:800;font-size:1.25em">KS ' + r[0] + '</div>' +
-          '<div style="color:#cfdcee">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
+   return '<td style="border:1px solid #cbd5e1;padding:8px 6px;text-align:center;background:#f3f6fc">' +
+          '<div style="color:#b7791f;font-weight:800;font-size:1.25em">KS ' + r[0] + '</div>' +
+          '<div style="color:#2b2f3a">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
 ' <tr>' + [['E','광산'],['F','건설'],['R','수송기계'],['X','정보']].map(function (r) {
-   return '<td style="border:1px solid #38465c;padding:8px 6px;text-align:center;background:#131b27">' +
-          '<div style="color:#9fb6d1;font-weight:800;font-size:1.15em">KS ' + r[0] + '</div>' +
-          '<div style="color:#8fa2bd">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
+   return '<td style="border:1px solid #cbd5e1;padding:8px 6px;text-align:center;background:#f8f9fc">' +
+          '<div style="color:#3a4f6a;font-weight:800;font-size:1.15em">KS ' + r[0] + '</div>' +
+          '<div style="color:#4b5263">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
 '</table>' +
-'<div style="text-align:center;color:#93a2ba;margin-top:8px;font-size:clamp(12px,1.1vw,20px)">' +
-'모두 21개 부문 (A ~ X) · 제도 통칙은 <b style="color:#7cc6ff">KS A 0005</b></div>'; },
+'<div style="text-align:center;color:#4b5263;margin-top:8px;font-size:clamp(12px,1.1vw,20px)">' +
+'모두 21개 부문 (A ~ X) · 제도 통칙은 <b style="color:#1d6fd6">KS A 0005</b></div>'; },
 
 /* 나라별 국가 표준 기호 — index.html 의 STD 와 같은 값 */
 stdTable: function () {
@@ -56,35 +56,35 @@ stdTable: function () {
            ['BS','영국'],['NF','프랑스'],['GB','중국']];
   return '<table style="width:100%;border-collapse:collapse;font-size:clamp(13px,1.25vw,24px)">' +
   '<tr>' + S.slice(0, 4).map(function (r) {
-    return '<td style="border:1px solid #38465c;padding:9px 6px;text-align:center;background:#16202e">' +
-           '<div style="color:#ffd166;font-weight:800;font-size:1.2em">' + r[0] + '</div>' +
-           '<div style="color:#cfdcee">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
+    return '<td style="border:1px solid #cbd5e1;padding:9px 6px;text-align:center;background:#f3f6fc">' +
+           '<div style="color:#b7791f;font-weight:800;font-size:1.2em">' + r[0] + '</div>' +
+           '<div style="color:#2b2f3a">' + r[1] + '</div></td>'; }).join('') + '</tr>' +
   '<tr>' + S.slice(4).map(function (r) {
-    return '<td style="border:1px solid #38465c;padding:9px 6px;text-align:center;background:#131b27">' +
-           '<div style="color:#9fb6d1;font-weight:800;font-size:1.1em">' + r[0] + '</div>' +
-           '<div style="color:#8fa2bd">' + r[1] + '</div></td>'; }).join('') +
-  '<td style="border:1px solid #38465c;background:#131b27"></td></tr></table>'; },
+    return '<td style="border:1px solid #cbd5e1;padding:9px 6px;text-align:center;background:#f8f9fc">' +
+           '<div style="color:#3a4f6a;font-weight:800;font-size:1.1em">' + r[0] + '</div>' +
+           '<div style="color:#4b5263">' + r[1] + '</div></td>'; }).join('') +
+  '<td style="border:1px solid #cbd5e1;background:#f8f9fc"></td></tr></table>'; },
 
 /* A0 안에 A1~A4 를 겹쳐 그려 「반으로 접으면 다음 것」을 보인다 */
 papers: function () { return '' +
 '<svg viewBox="0 0 620 250" style="max-height:32vh">' +
 ' <rect x="40" y="20" width="424" height="300" fill="none"/>' +
-' <rect x="40" y="22" width="420" height="297" fill="#101a26"/>' +
-' <rect x="40" y="22" width="420" height="212" fill="#16202e" stroke="#4b9fe1" stroke-width="2.5"/>' +
-' <rect x="40" y="22" width="210" height="212" fill="#17293c" stroke="#48c79a" stroke-width="2.5"/>' +
-' <rect x="40" y="22" width="210" height="106" fill="#1b3145" stroke="#d8b141" stroke-width="2.5"/>' +
-' <rect x="40" y="22" width="105" height="106" fill="#20394f" stroke="#e0798f" stroke-width="2.5"/>' +
-' <rect x="40" y="22" width="105" height="53"  fill="#2a4560" stroke="#eef3fb" stroke-width="2"/>' +
-' <text x="355" y="190" text-anchor="middle" fill="#4b9fe1" font-size="17" font-weight="800">A0</text>' +
-' <text x="355" y="212" text-anchor="middle" fill="#7f9cbb" font-size="13">841 × 1189</text>' +
-' <text x="145" y="190" text-anchor="middle" fill="#48c79a" font-size="16" font-weight="800">A1</text>' +
-' <text x="200" y="100" text-anchor="middle" fill="#d8b141" font-size="15" font-weight="800">A2</text>' +
-' <text x="92"  y="115" text-anchor="middle" fill="#e0798f" font-size="14" font-weight="800">A3</text>' +
-' <text x="92"  y="52"  text-anchor="middle" fill="#eef3fb" font-size="14" font-weight="800">A4</text>' +
-' <path d="M480 130 L560 130" stroke="#7cc6ff" stroke-width="2.5"/>' +
-' <text x="520" y="118" text-anchor="middle" fill="#7cc6ff" font-size="14" font-weight="800">반으로</text>' +
-' <text x="520" y="152" text-anchor="middle" fill="#7cc6ff" font-size="14" font-weight="800">접으면</text>' +
-' <text x="520" y="180" text-anchor="middle" fill="#93a2ba" font-size="13">다음 크기</text>' +
+' <rect x="40" y="22" width="420" height="297" fill="#ffffff"/>' +
+' <rect x="40" y="22" width="420" height="212" fill="#f3f6fc" stroke="#2f6fd0" stroke-width="2.5"/>' +
+' <rect x="40" y="22" width="210" height="212" fill="#eef4fb" stroke="#1e9e6f" stroke-width="2.5"/>' +
+' <rect x="40" y="22" width="210" height="106" fill="#eaf2ff" stroke="#a87b10" stroke-width="2.5"/>' +
+' <rect x="40" y="22" width="105" height="106" fill="#e8f0fb" stroke="#c0304a" stroke-width="2.5"/>' +
+' <rect x="40" y="22" width="105" height="53"  fill="#e4eefb" stroke="#1c2430" stroke-width="2"/>' +
+' <text x="355" y="190" text-anchor="middle" fill="#2f6fd0" font-size="17" font-weight="800">A0</text>' +
+' <text x="355" y="212" text-anchor="middle" fill="#4b5263" font-size="13">841 × 1189</text>' +
+' <text x="145" y="190" text-anchor="middle" fill="#1e9e6f" font-size="16" font-weight="800">A1</text>' +
+' <text x="200" y="100" text-anchor="middle" fill="#a87b10" font-size="15" font-weight="800">A2</text>' +
+' <text x="92"  y="115" text-anchor="middle" fill="#c0304a" font-size="14" font-weight="800">A3</text>' +
+' <text x="92"  y="52"  text-anchor="middle" fill="#1c2430" font-size="14" font-weight="800">A4</text>' +
+' <path d="M480 130 L560 130" stroke="#1d6fd6" stroke-width="2.5"/>' +
+' <text x="520" y="118" text-anchor="middle" fill="#1d6fd6" font-size="14" font-weight="800">반으로</text>' +
+' <text x="520" y="152" text-anchor="middle" fill="#1d6fd6" font-size="14" font-weight="800">접으면</text>' +
+' <text x="520" y="180" text-anchor="middle" fill="#4b5263" font-size="13">다음 크기</text>' +
 '</svg>'; },
 
 /* 용지 크기 · 제도 영역 표 — index.html 의 PAPERS 와 같은 값 */
@@ -93,99 +93,99 @@ sizeTable: function () {
            ['A2','420 × 594','400 × 564'],   ['A3','297 × 420','277 × 390'],
            ['A4','210 × 297','180 × 277']];
   return '<table style="width:100%;border-collapse:collapse;font-size:clamp(12.5px,1.2vw,23px)">' +
-  '<tr style="background:#1c2736">' +
+  '<tr style="background:#f3f6fc">' +
   ['용지','크기 (mm)','제도 영역 (mm)'].map(function (h) {
-    return '<th style="border:1px solid #38465c;padding:7px;color:#9fb6d1">' + h + '</th>'; }).join('') + '</tr>' +
+    return '<th style="border:1px solid #cbd5e1;padding:7px;color:#3a4f6a">' + h + '</th>'; }).join('') + '</tr>' +
   P.map(function (r, k) {
-    return '<tr style="background:' + (k === 4 ? '#1b3145' : '#131b27') + '">' +
-      '<td style="border:1px solid #38465c;padding:7px;text-align:center;color:#ffd166;font-weight:800">' + r[0] + '</td>' +
-      '<td style="border:1px solid #38465c;padding:7px;text-align:center;color:#eef3fb">' + r[1] + '</td>' +
-      '<td style="border:1px solid #38465c;padding:7px;text-align:center;color:#cfdcee">' + r[2] + '</td></tr>'; }).join('') +
+    return '<tr style="background:' + (k === 4 ? '#eaf2ff' : '#f8f9fc') + '">' +
+      '<td style="border:1px solid #cbd5e1;padding:7px;text-align:center;color:#b7791f;font-weight:800">' + r[0] + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:7px;text-align:center;color:#1c2430">' + r[1] + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:7px;text-align:center;color:#2b2f3a">' + r[2] + '</td></tr>'; }).join('') +
   '</table>'; },
 
 /* 윤곽선 — 왼쪽 20, 나머지 10 */
 frame: function () { return '' +
 '<svg viewBox="0 0 620 250" style="max-height:32vh">' +
-' <rect x="70" y="25" width="480" height="200" fill="#101a26" stroke="#6f8299" stroke-width="1.5" stroke-dasharray="6 4"/>' +
-' <text x="310" y="18" text-anchor="middle" fill="#8fa2bd" font-size="13">재단된 용지의 가장자리</text>' +
-' <rect x="130" y="45" width="400" height="160" fill="none" stroke="#4b9fe1" stroke-width="4"/>' +
-' <text x="330" y="130" text-anchor="middle" fill="#4b9fe1" font-size="17" font-weight="800">제도 영역</text>' +
-' <path d="M70 235 L130 235" stroke="#ffd166" stroke-width="2"/>' +
-' <text x="100" y="249" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="800">20</text>' +
-' <path d="M530 235 L550 235" stroke="#48c79a" stroke-width="2"/>' +
-' <text x="540" y="249" text-anchor="middle" fill="#48c79a" font-size="13" font-weight="800">10</text>' +
-' <path d="M600 25 L600 45" stroke="#48c79a" stroke-width="2"/>' +
-' <text x="600" y="20" text-anchor="middle" fill="#48c79a" font-size="13" font-weight="800">10</text>' +
-' <text x="100" y="120" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700">철하는</text>' +
-' <text x="100" y="140" text-anchor="middle" fill="#ffd166" font-size="13" font-weight="700">여백</text>' +
+' <rect x="70" y="25" width="480" height="200" fill="#ffffff" stroke="#5f667a" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+' <text x="310" y="18" text-anchor="middle" fill="#4b5263" font-size="13">재단된 용지의 가장자리</text>' +
+' <rect x="130" y="45" width="400" height="160" fill="none" stroke="#2f6fd0" stroke-width="4"/>' +
+' <text x="330" y="130" text-anchor="middle" fill="#2f6fd0" font-size="17" font-weight="800">제도 영역</text>' +
+' <path d="M70 235 L130 235" stroke="#b7791f" stroke-width="2"/>' +
+' <text x="100" y="249" text-anchor="middle" fill="#b7791f" font-size="14" font-weight="800">20</text>' +
+' <path d="M530 235 L550 235" stroke="#1e9e6f" stroke-width="2"/>' +
+' <text x="540" y="249" text-anchor="middle" fill="#1e9e6f" font-size="13" font-weight="800">10</text>' +
+' <path d="M600 25 L600 45" stroke="#1e9e6f" stroke-width="2"/>' +
+' <text x="600" y="20" text-anchor="middle" fill="#1e9e6f" font-size="13" font-weight="800">10</text>' +
+' <text x="100" y="120" text-anchor="middle" fill="#b7791f" font-size="13" font-weight="700">철하는</text>' +
+' <text x="100" y="140" text-anchor="middle" fill="#b7791f" font-size="13" font-weight="700">여백</text>' +
 '</svg>'; },
 
 /* 양식 5요소가 놓이는 자리 */
 form5: function () { return '' +
 '<svg viewBox="0 0 620 250" style="max-height:32vh">' +
-' <rect x="55" y="30" width="510" height="190" fill="#101a26" stroke="#6f8299" stroke-width="1.5"/>' +
-' <rect x="80" y="45" width="465" height="160" fill="none" stroke="#4b9fe1" stroke-width="3.5"/>' +
-' <text x="70" y="128" text-anchor="middle" fill="#4b9fe1" font-size="12" font-weight="800" transform="rotate(-90 70 128)">윤곽선</text>' +
-' <rect x="395" y="150" width="150" height="55" fill="#1b3145" stroke="#ffd166" stroke-width="2.5"/>' +
-' <text x="470" y="182" text-anchor="middle" fill="#ffd166" font-size="15" font-weight="800">표제란</text>' +
-' <path d="M312 30 L312 58 M312 192 L312 220 M55 125 L108 125 M517 125 L565 125" stroke="#48c79a" stroke-width="3.5"/>' +
-' <text x="312" y="80" text-anchor="middle" fill="#48c79a" font-size="13" font-weight="800">중심 마크 (4개)</text>' +
-' <text x="150" y="42" fill="#e0798f" font-size="12" font-weight="800">1</text>' +
-' <text x="215" y="42" fill="#e0798f" font-size="12" font-weight="800">2</text>' +
-' <text x="280" y="42" fill="#e0798f" font-size="12" font-weight="800">3</text>' +
-' <text x="68"  y="70" fill="#e0798f" font-size="12" font-weight="800">A</text>' +
-' <text x="68"  y="105" fill="#e0798f" font-size="12" font-weight="800">B</text>' +
-' <text x="240" y="118" text-anchor="middle" fill="#e0798f" font-size="13" font-weight="800">구역 표시</text>' +
-' <rect x="55" y="24" width="20" height="6" fill="#c0d0e4"/>' +
-' <rect x="545" y="220" width="20" height="6" fill="#c0d0e4"/>' +
-' <text x="150" y="238" text-anchor="middle" fill="#c0d0e4" font-size="13" font-weight="800">재단 마크</text>' +
+' <rect x="55" y="30" width="510" height="190" fill="#ffffff" stroke="#5f667a" stroke-width="1.5"/>' +
+' <rect x="80" y="45" width="465" height="160" fill="none" stroke="#2f6fd0" stroke-width="3.5"/>' +
+' <text x="70" y="128" text-anchor="middle" fill="#2f6fd0" font-size="12" font-weight="800" transform="rotate(-90 70 128)">윤곽선</text>' +
+' <rect x="395" y="150" width="150" height="55" fill="#eaf2ff" stroke="#b7791f" stroke-width="2.5"/>' +
+' <text x="470" y="182" text-anchor="middle" fill="#b7791f" font-size="15" font-weight="800">표제란</text>' +
+' <path d="M312 30 L312 58 M312 192 L312 220 M55 125 L108 125 M517 125 L565 125" stroke="#1e9e6f" stroke-width="3.5"/>' +
+' <text x="312" y="80" text-anchor="middle" fill="#1e9e6f" font-size="13" font-weight="800">중심 마크 (4개)</text>' +
+' <text x="150" y="42" fill="#c0304a" font-size="12" font-weight="800">1</text>' +
+' <text x="215" y="42" fill="#c0304a" font-size="12" font-weight="800">2</text>' +
+' <text x="280" y="42" fill="#c0304a" font-size="12" font-weight="800">3</text>' +
+' <text x="68"  y="70" fill="#c0304a" font-size="12" font-weight="800">A</text>' +
+' <text x="68"  y="105" fill="#c0304a" font-size="12" font-weight="800">B</text>' +
+' <text x="240" y="118" text-anchor="middle" fill="#c0304a" font-size="13" font-weight="800">구역 표시</text>' +
+' <rect x="55" y="24" width="20" height="6" fill="#3a4152"/>' +
+' <rect x="545" y="220" width="20" height="6" fill="#3a4152"/>' +
+' <text x="150" y="238" text-anchor="middle" fill="#3a4152" font-size="13" font-weight="800">재단 마크</text>' +
 '</svg>'; },
 
 /* 구역 표시 — 세로 영문(I·O 제외), 가로 숫자 */
 zone: function () { return '' +
 '<svg viewBox="0 0 620 210" style="max-height:30vh">' +
-' <rect x="60" y="30" width="500" height="150" fill="#101a26" stroke="#4b9fe1" stroke-width="2.5"/>' +
+' <rect x="60" y="30" width="500" height="150" fill="#ffffff" stroke="#2f6fd0" stroke-width="2.5"/>' +
 [1,2,3,4,5,6].map(function (n, k) {
-  return ' <path d="M' + (60 + (k + 1) * 71.4) + ' 30 L' + (60 + (k + 1) * 71.4) + ' 180" stroke="#38465c" stroke-width="1"/>' +
-         ' <text x="' + (60 + k * 71.4 + 35) + '" y="22" text-anchor="middle" fill="#e0798f" font-size="16" font-weight="800">' + n + '</text>'; }).join('') +
+  return ' <path d="M' + (60 + (k + 1) * 71.4) + ' 30 L' + (60 + (k + 1) * 71.4) + ' 180" stroke="#cbd5e1" stroke-width="1"/>' +
+         ' <text x="' + (60 + k * 71.4 + 35) + '" y="22" text-anchor="middle" fill="#c0304a" font-size="16" font-weight="800">' + n + '</text>'; }).join('') +
 ['A','B','C'].map(function (c, k) {
-  return ' <path d="M60 ' + (30 + (k + 1) * 50) + ' L560 ' + (30 + (k + 1) * 50) + '" stroke="#38465c" stroke-width="1"/>' +
-         ' <text x="46" y="' + (30 + k * 50 + 32) + '" text-anchor="middle" fill="#48c79a" font-size="16" font-weight="800">' + c + '</text>'; }).join('') +
-' <text x="310" y="200" text-anchor="middle" fill="#93a2ba" font-size="14">한 구역 50mm · 세로는 영문 대문자, 가로는 숫자</text>' +
+  return ' <path d="M60 ' + (30 + (k + 1) * 50) + ' L560 ' + (30 + (k + 1) * 50) + '" stroke="#cbd5e1" stroke-width="1"/>' +
+         ' <text x="46" y="' + (30 + k * 50 + 32) + '" text-anchor="middle" fill="#1e9e6f" font-size="16" font-weight="800">' + c + '</text>'; }).join('') +
+' <text x="310" y="200" text-anchor="middle" fill="#4b5263" font-size="14">한 구역 50mm · 세로는 영문 대문자, 가로는 숫자</text>' +
 '</svg>'; },
 
 /* 척도 3종 — 같은 실물을 다르게 그린다 */
 scale3: function () { return '' +
 '<svg viewBox="0 0 620 220" style="max-height:30vh">' +
-' <rect x="35"  y="70"  width="60"  height="60"  fill="#2b3646" stroke="#8fa2bd" stroke-width="2"/>' +
-' <text x="65"  y="152" text-anchor="middle" fill="#8fa2bd" font-size="14" font-weight="800">실물</text>' +
-' <rect x="160" y="85"  width="30"  height="30"  fill="#123a2c" stroke="#48c79a" stroke-width="2.5"/>' +
-' <text x="175" y="152" text-anchor="middle" fill="#48c79a" font-size="16" font-weight="800">축척 1:2</text>' +
-' <text x="175" y="174" text-anchor="middle" fill="#93a2ba" font-size="13">작게</text>' +
-' <rect x="285" y="70"  width="60"  height="60"  fill="#123152" stroke="#4b9fe1" stroke-width="2.5"/>' +
-' <text x="315" y="152" text-anchor="middle" fill="#4b9fe1" font-size="16" font-weight="800">현척 1:1</text>' +
-' <text x="315" y="174" text-anchor="middle" fill="#93a2ba" font-size="13">같게</text>' +
-' <rect x="430" y="40"  width="120" height="120" fill="#3a3116" stroke="#d8b141" stroke-width="2.5"/>' +
-' <text x="490" y="182" text-anchor="middle" fill="#d8b141" font-size="16" font-weight="800">배척 2:1</text>' +
-' <text x="490" y="204" text-anchor="middle" fill="#93a2ba" font-size="13">크게</text>' +
+' <rect x="35"  y="70"  width="60"  height="60"  fill="#eef1f6" stroke="#4b5263" stroke-width="2"/>' +
+' <text x="65"  y="152" text-anchor="middle" fill="#4b5263" font-size="14" font-weight="800">실물</text>' +
+' <rect x="160" y="85"  width="30"  height="30"  fill="#e6f6ee" stroke="#1e9e6f" stroke-width="2.5"/>' +
+' <text x="175" y="152" text-anchor="middle" fill="#1e9e6f" font-size="16" font-weight="800">축척 1:2</text>' +
+' <text x="175" y="174" text-anchor="middle" fill="#4b5263" font-size="13">작게</text>' +
+' <rect x="285" y="70"  width="60"  height="60"  fill="#e8f0ff" stroke="#2f6fd0" stroke-width="2.5"/>' +
+' <text x="315" y="152" text-anchor="middle" fill="#2f6fd0" font-size="16" font-weight="800">현척 1:1</text>' +
+' <text x="315" y="174" text-anchor="middle" fill="#4b5263" font-size="13">같게</text>' +
+' <rect x="430" y="40"  width="120" height="120" fill="#fff7e0" stroke="#a87b10" stroke-width="2.5"/>' +
+' <text x="490" y="182" text-anchor="middle" fill="#a87b10" font-size="16" font-weight="800">배척 2:1</text>' +
+' <text x="490" y="204" text-anchor="middle" fill="#4b5263" font-size="13">크게</text>' +
 '</svg>'; },
 
 /* 척도가 달라도 적는 숫자는 실제 치수 */
 scaleDim: function () { return '' +
 '<svg viewBox="0 0 620 210" style="max-height:30vh">' +
-' <rect x="70"  y="55" width="160" height="80" fill="#123152" stroke="#4b9fe1" stroke-width="2.5"/>' +
-' <path d="M70 152 L230 152" stroke="#ffd166" stroke-width="2"/>' +
-' <path d="M70 146 L70 158 M230 146 L230 158" stroke="#ffd166" stroke-width="2"/>' +
-' <text x="150" y="176" text-anchor="middle" fill="#ffd166" font-size="20" font-weight="800">60</text>' +
-' <text x="150" y="40"  text-anchor="middle" fill="#4b9fe1" font-size="16" font-weight="800">척도 1:1</text>' +
-' <rect x="360" y="75" width="80"  height="40" fill="#123a2c" stroke="#48c79a" stroke-width="2.5"/>' +
-' <path d="M360 152 L440 152" stroke="#ffd166" stroke-width="2"/>' +
-' <path d="M360 146 L360 158 M440 146 L440 158" stroke="#ffd166" stroke-width="2"/>' +
-' <text x="400" y="176" text-anchor="middle" fill="#ffd166" font-size="20" font-weight="800">60</text>' +
-' <text x="400" y="40"  text-anchor="middle" fill="#48c79a" font-size="16" font-weight="800">척도 1:2</text>' +
-' <text x="530" y="100" text-anchor="middle" fill="#e0798f" font-size="15" font-weight="800">그림만</text>' +
-' <text x="530" y="122" text-anchor="middle" fill="#e0798f" font-size="15" font-weight="800">작아졌다</text>' +
-' <text x="530" y="150" text-anchor="middle" fill="#93a2ba" font-size="13">숫자는 그대로</text>' +
+' <rect x="70"  y="55" width="160" height="80" fill="#e8f0ff" stroke="#2f6fd0" stroke-width="2.5"/>' +
+' <path d="M70 152 L230 152" stroke="#b7791f" stroke-width="2"/>' +
+' <path d="M70 146 L70 158 M230 146 L230 158" stroke="#b7791f" stroke-width="2"/>' +
+' <text x="150" y="176" text-anchor="middle" fill="#b7791f" font-size="20" font-weight="800">60</text>' +
+' <text x="150" y="40"  text-anchor="middle" fill="#2f6fd0" font-size="16" font-weight="800">척도 1:1</text>' +
+' <rect x="360" y="75" width="80"  height="40" fill="#e6f6ee" stroke="#1e9e6f" stroke-width="2.5"/>' +
+' <path d="M360 152 L440 152" stroke="#b7791f" stroke-width="2"/>' +
+' <path d="M360 146 L360 158 M440 146 L440 158" stroke="#b7791f" stroke-width="2"/>' +
+' <text x="400" y="176" text-anchor="middle" fill="#b7791f" font-size="20" font-weight="800">60</text>' +
+' <text x="400" y="40"  text-anchor="middle" fill="#1e9e6f" font-size="16" font-weight="800">척도 1:2</text>' +
+' <text x="530" y="100" text-anchor="middle" fill="#c0304a" font-size="15" font-weight="800">그림만</text>' +
+' <text x="530" y="122" text-anchor="middle" fill="#c0304a" font-size="15" font-weight="800">작아졌다</text>' +
+' <text x="530" y="150" text-anchor="middle" fill="#4b5263" font-size="13">숫자는 그대로</text>' +
 '</svg>'; }
 
 };
