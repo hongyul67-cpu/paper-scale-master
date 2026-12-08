@@ -177,6 +177,7 @@
     <button class="tab" id="tabPaper" aria-pressed="false">도전 ① 용지 고르기</button>
     <button class="tab" id="tabScale" aria-pressed="false">도전 ② 척도 계산</button>
     <button class="tab" id="tabForm" aria-pressed="false">도전 ③ 도면 양식</button>
+    <button class="tab arcade" id="tabArcade" type="button">⚡ 아케이드</button>
     <button class="tab" id="tabExam" aria-pressed="false">🎯 종합시험</button>
   </div>
 
@@ -365,6 +366,8 @@
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<!-- 아케이드(60초 러시·서바이벌·스피드런) — 공용 게임 틀, 문제는 아래 GEN 을 그대로 쓴다 -->
+<script src="https://hongyul67-cpu.github.io/links/arcade.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1152,6 +1155,32 @@ window.addEventListener("resize",()=>{
     if(wdg==="wSize") drawSize(); if(wdg==="wForm") drawForm(); if(wdg==="wScale") drawScale();
   }else if(quiz&&quiz.q&&quiz.q.draw) quiz.q.draw(qStageCv);
 });
+
+/* ================= ⚡ 아케이드 =================
+   도전·종합시험과 같은 문제 생성기(GEN)를 공용 arcade.js 에 넘긴다.
+   보기를 누르는 순간 채점(1회) · 해설은 끝난 뒤 「틀린 문제 다시 보기」에서만 보인다. */
+function arcadeQ(){
+  const q=GEN.exam();
+  return {prompt:q.prompt, opts:q.opts.map(o=>o.t+(o.sub?' <small style="opacity:.7">'+o.sub+'</small>':'')),
+          answer:q.answer, explain:q.explain, draw:q.draw||null};
+}
+el("tabArcade").onclick=()=>{
+  if(!window.Arcade){ alert("아케이드를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."); return; }
+  Arcade.open({
+    id:"paper-scale-master", title:"도면양식·척도 아케이드", sub:"도면양식 척도 마스터", lead:"용지 크기·척도 계산·도면 양식이 섞여 나와요. 빠르고 정확하게!",
+    gen:arcadeQ,
+    onEnd:(r,foot)=>{
+      if(window.RankKit) RankKit.award(r.pct, "도면양식 척도 — 아케이드");
+      if(window.ResultCollector){
+        const a=document.createElement("div"); foot.appendChild(a);
+        rcAttach(a, ()=>({score:r.pct, correct:r.correct, total:r.answered,
+                          wrong:r.wrong.map((w,i)=>(i+1)+"번 "+rcShort(w.mine,16)+"→"+rcShort(w.answer,16)),
+                          durationSec:r.sec}),
+                 {mode:"도면양식 척도 — 아케이드"+" "+r.modeName, extra:["척도 계산 순발력", r.modeName+" "+r.grade+"등급"]});
+      }
+    }
+  });
+};
 
 renderLearn();
 })();
