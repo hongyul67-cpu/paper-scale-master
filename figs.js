@@ -169,7 +169,7 @@ var FIGS = (function () {
       }
       s += trim(X, Y, -1, -1) + trim(X + W, Y, 1, -1) + trim(X, Y + H, -1, 1) + trim(X + W, Y + H, 1, 1);
       /* 여백 치수 */
-      s += dim(X, Y + H * 0.62, X + L, Y + H * 0.62, '20', { size: 14 }) +
+      s += dim(X, Y + H * 4 / 6 + 10, X + L, Y + H * 4 / 6 + 10, '20', { size: 14 }) +   /* 구역 표시 「D」를 덮어 D·E 사이 줄로 (12-08 검수) */
         dim(X + W - M, Y + H * 0.40, X + W, Y + H * 0.40, '10', { size: 14 });
       /* 이름표 */
       s += callout(cx + 2, Y + 20, 290, 30, '중심 마크', { c: C.blue, tc: C.blue, b: 1, ans: 1 });
