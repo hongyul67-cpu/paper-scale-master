@@ -23,6 +23,13 @@
   h1{font-size:1.5rem;margin:0 0 4px}
   .subtitle{color:var(--text-dim);font-size:.94rem;margin-bottom:16px;line-height:1.55}
   .panel{background:var(--panel);border:1px solid rgba(43,47,58,.12);border-radius:14px;padding:20px;margin-bottom:16px}
+  .cut-track{position:relative;border-left:2px solid #34495c;margin:0 5px 14px 0;background:repeating-linear-gradient(to right,#d9e2e9 0 1px,transparent 1px 5%);padding:8px 0}
+  .cut-bar{height:26px;width:var(--part);border:2px solid #275673;background:#a6d8e6;box-sizing:border-box;transition:width .22s ease-out}
+  .cut-bar.sample{width:var(--goal);background:#d7e0e7;border-color:#556878}
+  .cut-track::after{content:"";position:absolute;left:var(--goal);top:0;bottom:0;border-left:2px dashed #304657;pointer-events:none}
+  .cut-label{font-weight:700;margin:8px 0 3px}
+  #cutResult{font-weight:700;min-height:1.6em}
+  @media(prefers-reduced-motion:reduce){.cut-bar{transition:none}}
   .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
   .tab{flex:1 1 128px;background:transparent;border:1px solid rgba(43,47,58,.22);color:var(--text-dim);
        padding:11px 8px;border-radius:9px;cursor:pointer;font-size:.85rem;font-weight:700;font-family:inherit}
@@ -230,6 +237,7 @@ var GV = (function () {
 
   <div class="tabs" role="group" aria-label="모드 선택">
     <button class="tab" id="tabLearn" aria-pressed="true">📖 배우기 <span class="done hidden" id="dLearn">✓</span></button>
+    <button class="tab" id="tabCut" aria-pressed="false">부품 길이 맞추기</button>
     <button class="tab" id="tabPaper" aria-pressed="false">도전 ① 용지 고르기</button>
     <button class="tab" id="tabScale" aria-pressed="false">도전 ② 척도 계산</button>
     <button class="tab" id="tabForm" aria-pressed="false">도전 ③ 도면 양식</button>
@@ -296,6 +304,24 @@ var GV = (function () {
   </section>
 
   <!-- ===================== 문제 ===================== -->
+  <section id="secCut" class="panel hidden" aria-labelledby="cutTitle">
+    <h2 class="step" id="cutTitle">부품 길이 맞추기</h2>
+    <p id="cutJob"></p>
+    <div id="cutBench">
+      <div class="cut-label">실물 견본</div>
+      <div class="cut-track" aria-hidden="true"><div class="cut-bar sample"></div></div>
+      <div class="cut-label">도면의 치수대로 자른 부품</div>
+      <div class="cut-track" aria-hidden="true"><div class="cut-bar"></div></div>
+    </div>
+    <div class="row" role="group" aria-label="도면에 적을 치수">
+      <span class="lab">도면에 적을 치수 (mm)</span><div class="seg" id="cutOptions"></div>
+    </div>
+    <p id="cutResult" role="status"></p>
+    <div class="btnrow"><button class="btn" id="cutNext" type="button">다음 부품</button></div>
+    <details><summary>교실에서 함께 해 보기</summary>
+      <p>화면을 띄우고 조작하기 전에 물어보세요. “지금 이 도면을 건네면 견본보다 짧게 잘릴까요, 길게 잘릴까요?” 한 학생이 치수를 바꾸고 짝이 두 끝의 위치로 설명합니다. 다음 부품에서는 역할을 바꿉니다.</p>
+    </details>
+  </section>
   <section id="secQuiz" class="hidden">
     <div class="panel">
       <div class="prompt" id="qPrompt"></div>
@@ -1194,14 +1220,49 @@ function finish(){
 }
 
 /* ================= 탭 ================= */
-const TABS={tabLearn:null, tabPaper:"paper", tabScale:"scale", tabForm:"form", tabExam:"exam"};
+const cutJobs=[
+  {name:"고정판", real:60, a:1, b:2},
+  {name:"스페이서", real:20, a:2, b:1},
+  {name:"가이드 레일", real:150, a:1, b:5}
+];
+let cutIndex=0;
+function startCutJob(){
+  const job=cutJobs[cutIndex], drawn=job.real*job.a/job.b;
+  const sizes=[drawn,job.real,drawn<job.real?job.real*2:job.real/2].sort((a,b)=>a-b);
+  const width=n=>(90*n/sizes[2])+"%";
+  const bench=el("cutBench"), options=el("cutOptions");
+  const brief=cutIndex===0?"실제 길이가 "+job.real+" mm인 부품입니다. ":"";
+  el("cutJob").textContent=(cutIndex+1)+" / "+cutJobs.length+" · "+job.name+" — "+brief+"척도 "+job.a+":"+job.b+"로 그린 선은 종이에서 "+drawn+" mm입니다. 도면에 적을 치수를 바꿔 견본과 길이를 맞춰 보세요.";
+  bench.style.setProperty("--goal",width(job.real));
+  options.replaceChildren();
+  function setDimension(n){
+    bench.style.setProperty("--part",width(n));
+    for(const btn of options.children) btn.setAttribute("aria-pressed",String(Number(btn.value)===n));
+    const gap=Math.abs(n-job.real);
+    el("cutResult").textContent=gap
+      ? "부품이 견본보다 "+gap+" mm "+(n<job.real?"짧습니다.":"깁니다.")
+      : "두 끝이 맞았습니다! 종이에서 잰 길이는 "+drawn+" mm이고, 가공할 치수는 "+job.real+" mm입니다.";
+  }
+  for(const n of sizes){
+    const btn=document.createElement("button");
+    btn.type="button"; btn.className="segBtn"; btn.textContent=n; btn.value=n;
+    btn.onclick=()=>setDimension(n); options.appendChild(btn);
+  }
+  setDimension(drawn);
+  el("cutNext").textContent=cutIndex===cutJobs.length-1?"첫 부품 다시 보기":"다음 부품";
+}
+el("cutNext").onclick=()=>{cutIndex=(cutIndex+1)%cutJobs.length;startCutJob();};
+startCutJob();
+const TABS={tabLearn:null, tabCut:null, tabPaper:"paper", tabScale:"scale", tabForm:"form", tabExam:"exam"};
 function showTab(id){
   Object.keys(TABS).forEach(t=>el(t).setAttribute("aria-pressed",t===id));
   const isLearn=id==="tabLearn";
   el("secLearn").classList.toggle("hidden",!isLearn);
-  el("secQuiz").classList.toggle("hidden",isLearn);
+  const isCut=id==="tabCut";
+  el("secCut").classList.toggle("hidden",!isCut);
+  el("secQuiz").classList.toggle("hidden",isLearn||isCut);
   if(isLearn) renderLearn();
-  else startQuiz(TABS[id], id==="tabExam"?20:8);
+  else if(!isCut) startQuiz(TABS[id], id==="tabExam"?20:8);
 }
 Object.keys(TABS).forEach(t=>el(t).onclick=()=>showTab(t));
 
