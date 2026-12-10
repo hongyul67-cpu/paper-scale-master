@@ -28,6 +28,10 @@
   .cut-bar.sample{width:var(--goal);background:#d7e0e7;border-color:#556878}
   .cut-track::after{content:"";position:absolute;left:var(--goal);top:0;bottom:0;border-left:2px dashed #304657;pointer-events:none}
   .cut-label{font-weight:700;margin:8px 0 3px}
+  .cut-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .cut-controls label{font-weight:700}
+  #cutNumber{width:5em;max-width:100%;padding:9px;border:1px solid #768695;border-radius:7px;font:inherit}
+  #cutRange{flex:1 1 150px;min-width:0;height:44px;accent-color:var(--link)}
   #cutResult{font-weight:700;min-height:1.6em}
   @media(prefers-reduced-motion:reduce){.cut-bar{transition:none}}
   .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
@@ -307,19 +311,23 @@ var GV = (function () {
   <section id="secCut" class="panel hidden" aria-labelledby="cutTitle">
     <h2 class="step" id="cutTitle">부품 길이 맞추기</h2>
     <p id="cutJob"></p>
-    <div id="cutBench">
+    <div class="cut-controls">
+      <label for="cutNumber">도면에 적을 치수 (mm)</label>
+      <input id="cutNumber" type="number" inputmode="numeric" min="1" max="200" step="1" required>
+      <input id="cutRange" type="range" min="1" max="200" step="1" aria-label="도면에 적을 치수 조절 (mm)">
+    </div>
+    <button class="btn" type="button" id="cutCompare">견본과 비교하기</button>
+    <p id="cutPrediction" hidden></p>
+    <div id="cutBench" hidden>
       <div class="cut-label">실물 견본</div>
       <div class="cut-track" aria-hidden="true"><div class="cut-bar sample"></div></div>
       <div class="cut-label">도면의 치수대로 자른 부품</div>
       <div class="cut-track" aria-hidden="true"><div class="cut-bar"></div></div>
     </div>
-    <div class="row" role="group" aria-label="도면에 적을 치수">
-      <span class="lab">도면에 적을 치수 (mm)</span><div class="seg" id="cutOptions"></div>
-    </div>
     <p id="cutResult" role="status"></p>
     <div class="btnrow"><button class="btn" id="cutNext" type="button">다음 부품</button></div>
     <details><summary>교실에서 함께 해 보기</summary>
-      <p>화면을 띄우고 조작하기 전에 물어보세요. “지금 이 도면을 건네면 견본보다 짧게 잘릴까요, 길게 잘릴까요?” 한 학생이 치수를 바꾸고 짝이 두 끝의 위치로 설명합니다. 다음 부품에서는 역할을 바꿉니다.</p>
+      <p>한 학생이 치수를 입력하고 짝이 “견본보다 짧을까, 길까, 같을까?”를 예상합니다. 견본과 비교한 뒤 치수를 움직여 두 끝을 맞추고, 처음 예상과 달라진 이유를 설명합니다. 다음 부품에서 역할을 바꿉니다.</p>
     </details>
   </section>
   <section id="secQuiz" class="hidden">
@@ -1226,29 +1234,50 @@ const cutJobs=[
   {name:"가이드 레일", real:150, a:1, b:5}
 ];
 let cutIndex=0;
+const cutNumber=el("cutNumber"), cutRange=el("cutRange"), cutCompare=el("cutCompare");
+const cutBench=el("cutBench"), cutPrediction=el("cutPrediction"), cutResult=el("cutResult");
+const cutWidth=n=>(100*n/Number(cutRange.max))+"%";
+function updateCut(){
+  const job=cutJobs[cutIndex], n=cutNumber.valueAsNumber;
+  const valid=cutNumber.validity.valid;
+  cutNumber.setAttribute("aria-invalid",String(!valid));
+  cutCompare.disabled=!valid;
+  cutBench.hidden=!valid||cutPrediction.hidden;
+  if(!valid){
+    cutResult.textContent="1~200 사이의 정수를 입력하거나 슬라이더를 움직이세요.";
+    return;
+  }
+  cutRange.value=n;
+  cutRange.setAttribute("aria-valuetext",n+" mm");
+  cutBench.style.setProperty("--part",cutWidth(n));
+  if(cutPrediction.hidden){
+    cutResult.textContent="";
+    return;
+  }
+  const gap=Math.abs(n-job.real);
+  cutResult.textContent=gap
+    ? "부품이 견본보다 "+gap+" mm "+(n<job.real?"짧습니다.":"깁니다.")
+    : "두 끝이 맞았습니다! 종이에서 잰 길이는 "+(job.real*job.a/job.b)+" mm이고, 가공할 치수는 "+job.real+" mm입니다.";
+}
+cutNumber.oninput=updateCut;
+cutRange.oninput=()=>{cutNumber.value=cutRange.value;updateCut();};
+cutCompare.onclick=()=>{
+  cutPrediction.textContent="처음 예상한 치수 "+cutNumber.valueAsNumber+" mm";
+  cutPrediction.hidden=false;
+  cutCompare.hidden=true;
+  updateCut();
+  cutRange.focus();
+};
 function startCutJob(){
   const job=cutJobs[cutIndex], drawn=job.real*job.a/job.b;
-  const sizes=[drawn,job.real,drawn<job.real?job.real*2:job.real/2].sort((a,b)=>a-b);
-  const width=n=>(90*n/sizes[2])+"%";
-  const bench=el("cutBench"), options=el("cutOptions");
   const brief=cutIndex===0?"실제 길이가 "+job.real+" mm인 부품입니다. ":"";
-  el("cutJob").textContent=(cutIndex+1)+" / "+cutJobs.length+" · "+job.name+" — "+brief+"척도 "+job.a+":"+job.b+"로 그린 선은 종이에서 "+drawn+" mm입니다. 도면에 적을 치수를 바꿔 견본과 길이를 맞춰 보세요.";
-  bench.style.setProperty("--goal",width(job.real));
-  options.replaceChildren();
-  function setDimension(n){
-    bench.style.setProperty("--part",width(n));
-    for(const btn of options.children) btn.setAttribute("aria-pressed",String(Number(btn.value)===n));
-    const gap=Math.abs(n-job.real);
-    el("cutResult").textContent=gap
-      ? "부품이 견본보다 "+gap+" mm "+(n<job.real?"짧습니다.":"깁니다.")
-      : "두 끝이 맞았습니다! 종이에서 잰 길이는 "+drawn+" mm이고, 가공할 치수는 "+job.real+" mm입니다.";
-  }
-  for(const n of sizes){
-    const btn=document.createElement("button");
-    btn.type="button"; btn.className="segBtn"; btn.textContent=n; btn.value=n;
-    btn.onclick=()=>setDimension(n); options.appendChild(btn);
-  }
-  setDimension(drawn);
+  el("cutJob").textContent=(cutIndex+1)+" / "+cutJobs.length+" · "+job.name+" — "+brief+"척도 "+job.a+":"+job.b+"로 그린 선은 종이에서 "+drawn+" mm입니다. 가공할 치수를 예상해 숫자를 입력하거나 슬라이더로 조절하세요.";
+  cutBench.style.setProperty("--goal",cutWidth(job.real));
+  cutNumber.value=drawn;
+  cutCompare.hidden=false;
+  cutPrediction.hidden=true;
+  cutPrediction.textContent="";
+  updateCut();
   el("cutNext").textContent=cutIndex===cutJobs.length-1?"첫 부품 다시 보기":"다음 부품";
 }
 el("cutNext").onclick=()=>{cutIndex=(cutIndex+1)%cutJobs.length;startCutJob();};
