@@ -1262,7 +1262,9 @@ function updateCut(){
 cutNumber.oninput=updateCut;
 cutRange.oninput=()=>{cutNumber.value=cutRange.value;updateCut();};
 cutCompare.onclick=()=>{
-  cutPrediction.textContent="처음 예상한 치수 "+cutNumber.valueAsNumber+" mm";
+  const job=cutJobs[cutIndex], drawn=job.real*job.a/job.b;
+  cutPrediction.textContent="처음 예상한 치수 "+cutNumber.valueAsNumber+" mm · 종이에서 잰 "+drawn+" mm를 실제 길이로 환산하면 "+drawn+" × "+job.b+" ÷ "+job.a+" = "+job.real+" mm입니다. 도면에는 가공할 부품의 실제 길이를 적습니다.";
+  cutBench.style.setProperty("--goal",cutWidth(job.real));
   cutPrediction.hidden=false;
   cutCompare.hidden=true;
   updateCut();
@@ -1270,9 +1272,8 @@ cutCompare.onclick=()=>{
 };
 function startCutJob(){
   const job=cutJobs[cutIndex], drawn=job.real*job.a/job.b;
-  const brief=cutIndex===0?"실제 길이가 "+job.real+" mm인 부품입니다. ":"";
-  el("cutJob").textContent=(cutIndex+1)+" / "+cutJobs.length+" · "+job.name+" — "+brief+"척도 "+job.a+":"+job.b+"로 그린 선은 종이에서 "+drawn+" mm입니다. 가공할 치수를 예상해 숫자를 입력하거나 슬라이더로 조절하세요.";
-  cutBench.style.setProperty("--goal",cutWidth(job.real));
+  el("cutJob").textContent=(cutIndex+1)+" / "+cutJobs.length+" · "+job.name+" — 척도 "+job.a+":"+job.b+"로 그린 선은 종이에서 "+drawn+" mm입니다. 가공할 치수를 예상해 숫자를 입력하거나 슬라이더로 조절하세요.";
+  cutBench.style.removeProperty("--goal");
   cutNumber.value=drawn;
   cutCompare.hidden=false;
   cutPrediction.hidden=true;
